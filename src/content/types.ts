@@ -7,6 +7,7 @@ export interface HeroContent {
   volumeLabel: string
   title: string
   announcement: string
+  supportingText: string
 }
 
 export interface VolumeContent {
@@ -55,6 +56,8 @@ export interface HowToSubmitContent {
     visible: boolean
     title: string
     body: string
+    closedTitle: string
+    closedBody: string
     formUrl: string
   }
   privacyHeading: string

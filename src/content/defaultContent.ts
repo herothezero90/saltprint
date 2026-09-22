@@ -37,6 +37,7 @@ export const defaultSiteContent: SiteContent = {
     volumeLabel: 'VOL.01',
     title: 'From Where You Stand',
     announcement: 'STARTING SOON',
+    supportingText: '',
   },
   currentVolume: {
     id: 'volume-01',
@@ -113,7 +114,10 @@ export const defaultSiteContent: SiteContent = {
     statusCard: {
       visible: true,
       title: 'Submit here',
-      body: 'The submission form will be available here when the open call begins.',
+      body: 'This leads to a Google Form.',
+      closedTitle: 'Submissions closed',
+      closedBody:
+        'Next open call starts soon, follow socials or newsletter for more info',
       formUrl: '',
     },
     privacyHeading: 'Your privacy',

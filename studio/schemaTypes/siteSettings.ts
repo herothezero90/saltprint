@@ -64,6 +64,13 @@ export const siteSettings = defineType({
             'Enter text only, for example STARTING SOON or SUBMIT NOW. Do not paste the Google Form URL here. When a form URL is added under How to Submit → Status card, this line automatically links to the How to Submit section. Clear this field to remove the line from the card.',
           type: 'string',
         }),
+        defineField({
+          name: 'supportingText',
+          title: 'Supporting text',
+          description:
+            'Optional smaller line under the announcement, for example a short note about the next open call. Clear this field to hide it.',
+          type: 'string',
+        }),
       ],
       validation: (Rule) => Rule.required(),
     }),
@@ -228,22 +235,42 @@ export const siteSettings = defineType({
             }),
             defineField({
               name: 'title',
-              title: 'Title',
+              title: 'Open title',
+              description: 'Shown when a Google Form URL is set.',
               type: 'string',
               validation: (Rule) => Rule.required(),
             }),
             defineField({
               name: 'body',
-              title: 'Text',
+              title: 'Open text',
+              description: 'Shown when a Google Form URL is set.',
               type: 'text',
               rows: 2,
               validation: (Rule) => Rule.required(),
             }),
             defineField({
+              name: 'closedTitle',
+              title: 'Closed title',
+              description: 'Shown when the Google Form URL is empty.',
+              type: 'string',
+              initialValue: 'Submissions closed',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'closedBody',
+              title: 'Closed text',
+              description:
+                'Optional. Shown under the closed title when the Google Form URL is empty. Leave empty to show only the closed title.',
+              type: 'text',
+              rows: 2,
+              initialValue:
+                'Next open call starts soon, follow socials or newsletter for more info',
+            }),
+            defineField({
               name: 'formUrl',
               title: 'Google Form URL',
               description:
-                'Leave empty while submissions are closed. When a URL is added, this card becomes a link and the hero announcement links to this section.',
+                'Leave empty while submissions are closed. When a URL is added, this card becomes a link, shows the open title/text, and the hero announcement links to this section.',
               type: 'url',
               validation: (Rule) => Rule.uri({scheme: ['http', 'https']}),
             }),

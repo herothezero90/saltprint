@@ -11,6 +11,12 @@ const {content = defaultSiteContent.howToSubmit} = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const formUrl = content.statusCard.formUrl?.trim();
 const StatusCard = formUrl ? 'a' : 'div';
+const statusTitle = formUrl
+  ? content.statusCard.title
+  : content.statusCard.closedTitle;
+const statusBody = formUrl
+  ? content.statusCard.body
+  : content.statusCard.closedBody;
 ---
 
 <section
@@ -83,7 +89,7 @@ const StatusCard = formUrl ? 'a' : 'div';
           rel={formUrl ? 'noopener noreferrer' : undefined}
         >
           <p class="flex items-center justify-center gap-2 font-heading text-2xl uppercase sm:text-3xl">
-            {content.statusCard.title}
+            {statusTitle}
             {formUrl && (
               <svg
                 class="relative bottom-[0.08em] h-[0.85em] w-[0.85em]"
@@ -100,7 +106,9 @@ const StatusCard = formUrl ? 'a' : 'div';
               </svg>
             )}
           </p>
-          <p class="mt-2 text-sm sm:text-base">{content.statusCard.body}</p>
+          {statusBody && (
+            <p class="mt-2 text-sm sm:text-base">{statusBody}</p>
+          )}
         </StatusCard>
       )
     }

@@ -38,7 +38,7 @@ const siteContentQuery = `*[_type == "siteSettings" && _id == "siteSettings"][0]
   },
   howToSubmit{
     steps[]{title, body, codeExample},
-    statusCard{visible, title, body, formUrl},
+    statusCard{visible, title, body, closedTitle, closedBody, formUrl},
     privacyHeading,
     privacyBody
   },
@@ -254,6 +254,7 @@ function normalizeSiteContent(raw: SanityContentResponse): SiteContent {
 
   const hero = mergeDefined(fallback.hero, raw.hero)
   if (raw.hero && raw.hero.announcement == null) hero.announcement = ''
+  if (raw.hero && raw.hero.supportingText == null) hero.supportingText = ''
 
   const statusCard = mergeDefined(
     fallback.howToSubmit.statusCard,
