@@ -3,7 +3,7 @@ import HeroSection from '../components/sections/HeroSection.astro';
 import AboutSection from '../components/sections/AboutSection.astro';
 import NewsletterSection from '../components/sections/NewsletterSection.astro';
 import VolumeSection from '../components/sections/VolumeSection.astro';
-import OrderSection from '../components/sections/OrderSection.astro';
+// import OrderSection from '../components/sections/OrderSection.astro';
 import SubmissionsSection from '../components/sections/SubmissionsSection.astro';
 import HowToSubmitSection from '../components/sections/HowToSubmitSection.astro';
 import FaqSection from '../components/sections/FaqSection.astro';
@@ -162,7 +162,7 @@ const structuredData = {
         volume={content.currentVolume}
         showArchiveLink
       />
-      <OrderSection />
+      {/* <OrderSection /> */}
       <SubmissionsSection content={content.submissions} />
       <HowToSubmitSection content={content.howToSubmit} />
       <FaqSection faqs={content.faqs} />
