@@ -1,0 +1,157 @@
+---
+import {orderContent} from '../../content/order';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const {image} = orderContent;
+const croatiaLink = (import.meta.env.PUBLIC_STRIPE_LINK_CROATIA ?? '').trim();
+const internationalLink = (import.meta.env.PUBLIC_STRIPE_LINK_INTERNATIONAL ?? '').trim();
+const options = [
+  {...orderContent.croatia, href: croatiaLink},
+  {...orderContent.international, href: internationalLink},
+];
+const showCard = Boolean(croatiaLink && internationalLink) || import.meta.env.DEV;
+---
+
+{
+  showCard && (
+    <section
+      id="order"
+      class="dark-paper-texture text-paper"
+      aria-labelledby="order-title"
+    >
+      <div class="content-shell pt-4 pb-16 sm:pb-20 lg:pt-16 lg:pb-28">
+        <div
+          class="about-paper-texture mx-auto max-w-2xl p-5 text-copy-ink shadow-xl sm:p-8"
+          data-order-card
+        >
+          <div class="flex justify-between gap-4 text-xs uppercase sm:text-sm">
+            <p class="font-bold">{orderContent.label}</p>
+            <p>{orderContent.badge}</p>
+          </div>
+
+          <img
+            class="mt-5 h-auto w-full"
+            src={`${base}${image.src}`}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+          />
+
+          <h2
+            id="order-title"
+            class="mt-6 text-2xl sm:text-3xl"
+          >
+            {orderContent.title}
+          </h2>
+          <p class="mt-3 text-base leading-relaxed sm:text-lg">
+            {orderContent.description}
+          </p>
+
+          <div class="mt-6 flex items-baseline justify-between gap-4">
+            <p class="text-2xl font-bold">{orderContent.price}</p>
+            <p
+              class="font-bold"
+              data-order-counter
+              aria-live="polite"
+            ></p>
+          </div>
+
+          <div
+            class="mt-3 h-1 bg-ink/20"
+            data-order-track
+            hidden
+          >
+            <div
+              class="h-full bg-ink"
+              data-order-bar
+            ></div>
+          </div>
+
+          <div
+            class="mt-6 grid gap-4 sm:grid-cols-2"
+            data-order-buttons
+          >
+            {
+              options.map((option) => (
+                <div>
+                  <a
+                    class="block bg-ink px-4 py-4 text-center font-heading text-lg text-paper uppercase transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transition-none"
+                    href={option.href || '#order'}
+                  >
+                    {option.buttonLabel}
+                  </a>
+                  <p class="mt-2 text-center text-xs sm:text-sm">{option.note}</p>
+                </div>
+              ))
+            }
+          </div>
+          <p
+            class="mt-6 border border-ink/40 px-6 py-4 text-center font-heading text-lg uppercase sm:text-xl"
+            data-order-sold-out
+            hidden
+          >
+            {orderContent.soldOutLabel}
+          </p>
+
+          <p class="mt-4 text-center text-xs sm:text-sm">{orderContent.note}</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  interface Copies {
+    total: number;
+    remaining: number;
+    soldOut: boolean;
+  }
+
+  async function loadCopies(): Promise<Copies | null> {
+    try {
+      const response = await fetch('/api/copies');
+
+      if (response.ok) {
+        return await response.json();
+      }
+    } catch {}
+
+    return import.meta.env.DEV ? {total: 40, remaining: 27, soldOut: false} : null;
+  }
+
+  async function showCopies(card: HTMLElement) {
+    const copies = await loadCopies();
+
+    if (!copies) {
+      return;
+    }
+
+    const counter = card.querySelector<HTMLElement>('[data-order-counter]');
+    const track = card.querySelector<HTMLElement>('[data-order-track]');
+    const bar = card.querySelector<HTMLElement>('[data-order-bar]');
+    const buttons = card.querySelector<HTMLElement>('[data-order-buttons]');
+    const soldOut = card.querySelector<HTMLElement>('[data-order-sold-out]');
+
+    if (counter) {
+      counter.textContent = `${copies.remaining} / ${copies.total} available`;
+    }
+
+    if (track && bar) {
+      bar.style.width = `${(copies.remaining / copies.total) * 100}%`;
+      track.hidden = false;
+    }
+
+    if (copies.soldOut && buttons && soldOut) {
+      buttons.hidden = true;
+      soldOut.hidden = false;
+    }
+  }
+
+  const card = document.querySelector<HTMLElement>('[data-order-card]');
+
+  if (card) {
+    showCopies(card);
+  }
+</script>
