@@ -3,7 +3,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22.13.1"
+  NODE_VERSION = "22.23.4"
 
 # serve the umami endpoint through this
 # domain so common blocklists do not reject the third-party hosts.
