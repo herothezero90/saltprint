@@ -24,6 +24,7 @@ export const orderContent = {
     shipping: '+ 8 € shipping',
   },
   soldOutLabel: 'Sold out',
+  startsLabel: 'Orders start 5.12.2026 6pm CET',
   note: 'Secure checkout powered by Stripe',
   kofi: {label: 'Get free digital copy here', href: 'https://ko-fi.com/s/cd33c7df70'},
 };
@@ -32,6 +33,8 @@ export const orderLinks = {
   croatia: (import.meta.env.PUBLIC_STRIPE_LINK_CROATIA ?? '').trim(),
   international: (import.meta.env.PUBLIC_STRIPE_LINK_INTERNATIONAL ?? '').trim(),
 };
+
+export const ordersOpen = false;
 
 export const orderAvailable =
   Boolean(orderLinks.croatia && orderLinks.international) || import.meta.env.DEV;
