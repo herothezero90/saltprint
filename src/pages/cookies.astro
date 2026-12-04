@@ -1,0 +1,15 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+import * as English from '../legal/cookies.en.md';
+import * as Croatian from '../legal/cookies.hr.md';
+---
+
+<LegalPage
+  title="Cookie Policy"
+  titleHr="Politika kolačića"
+  path="/cookies/"
+  description="How the SALTPRINT website uses cookies and similar technologies."
+>
+  <English.Content slot="en" />
+  <Croatian.Content slot="hr" />
+</LegalPage>

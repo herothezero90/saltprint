@@ -1,0 +1,15 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+import * as English from '../legal/privacy.en.md';
+import * as Croatian from '../legal/privacy.hr.md';
+---
+
+<LegalPage
+  title="Privacy Policy"
+  titleHr="Politika privatnosti"
+  path="/privacy/"
+  description="How SALTPRINT collects, uses and protects personal data."
+>
+  <English.Content slot="en" />
+  <Croatian.Content slot="hr" />
+</LegalPage>

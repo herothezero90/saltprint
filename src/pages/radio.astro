@@ -1,0 +1,232 @@
+---
+import FooterSection from '../components/sections/FooterSection.astro';
+import '../styles/style.css';
+
+const pageTitle = 'Saltprint Radio | Saltprint';
+const pageDescription =
+  'Saltprint Radio: a page-by-page listening companion playlist for Volume 01, From Where You Stand, handpicked by the editor.';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const canonicalUrl = new URL(`${base}/radio/`, Astro.site ?? Astro.url);
+const homeUrl = `${base}/`;
+const socialImage = new URL(`${base}/saltprint0logo.png`, Astro.site ?? Astro.url);
+const playlistUrl =
+  'https://open.spotify.com/playlist/5FWoBYD5Arp4zCnCYzrua3?si=a84a8d0328c64ff0';
+const embedUrl =
+  'https://open.spotify.com/embed/playlist/5FWoBYD5Arp4zCnCYzrua3?utm_source=generator&si=081229ee35c84265';
+const spotifyPrivacyUrl = 'https://www.spotify.com/legal/privacy-policy/';
+const spotifyCookiesUrl = 'https://www.spotify.com/legal/cookies-policy/';
+---
+
+<!doctype html>
+<html lang="en" class="bg-map-base">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href={`${base}/saltprint0logo.png`} />
+    <link rel="apple-touch-icon" href={`${base}/saltprint0logo.png`} />
+    <link
+      rel="preload"
+      href={`${base}/fonts/special-elite-latin-400-normal.woff2`}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Saltprint" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content="Saltprint logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={socialImage} />
+    <script
+      is:inline
+      defer
+      src="/sp/site.js"
+      data-host-url="/sp"
+      data-website-id="eba4241a-cda4-4adb-97ec-228a3418e205"
+    ></script>
+    <title>{pageTitle}</title>
+  </head>
+  <body class="font-body text-ink">
+    <a
+      class="fixed top-2 left-2 z-100 -translate-y-20 rounded-sm bg-paper px-4 py-3 font-heading text-ink uppercase shadow-lg transition-transform focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-ink motion-reduce:transition-none"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+    <main id="main-content" tabindex="-1" class="about-paper-texture text-copy-ink">
+      <div class="content-shell pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+        <div class="mx-auto max-w-2xl">
+          <a
+            class="inline-block font-heading text-lg uppercase underline decoration-1 underline-offset-[0.3em] transition-opacity hover:opacity-70 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transition-none sm:text-xl"
+            href={homeUrl}
+          >
+            ← Back to Saltprint
+          </a>
+
+          <h1 class="mt-8 w-full max-w-md sm:mt-10">
+            <span class="sr-only">Saltprint Radio</span>
+            <img
+              class="block h-auto w-full"
+              src={`${base}/images/radio-banner-640.webp`}
+              srcset={`${base}/images/radio-banner-640.webp 640w, ${base}/images/radio-banner.webp 1278w`}
+              sizes="(min-width: 28rem) 28rem, calc(100vw - 2rem)"
+              alt=""
+              width="1278"
+              height="157"
+              decoding="async"
+              aria-hidden="true"
+            />
+          </h1>
+
+          <h2 class="mt-8 text-3xl uppercase sm:text-4xl">33 Photos - 33 Songs</h2>
+          <p class="mt-4 text-base leading-relaxed sm:text-lg">
+            A Page-by-Page listening companion playlist, handpicked by the editor.
+            <br />
+            Good photographs deserve good soundtrack.
+          </p>
+
+          <h3 class="mt-10 font-body text-lg font-bold sm:text-xl">
+            Volume 01 - From Where You Stand playlist
+          </h3>
+
+          <div class="mt-5 max-w-sm">
+            <div data-radio-player data-embed-url={embedUrl}>
+              <div
+                class="dark-paper-texture flex min-h-[500px] flex-col items-center justify-center rounded-xl px-6 py-8 text-center text-paper shadow-xl"
+                data-radio-consent
+              >
+                <svg
+                  class="size-10"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="2.5"></circle>
+                  <path d="M7.5 12a4.5 4.5 0 0 1 4.5-4.5"></path>
+                </svg>
+                <p class="mt-5 max-w-md text-sm leading-relaxed sm:text-base">
+                  This playlist is hosted by Spotify. Loading the player allows
+                  Spotify to process your IP address and device information and
+                  use cookies or similar technologies.
+                </p>
+                <button
+                  type="button"
+                  class="mt-6 w-full max-w-sm cursor-pointer rounded-full border border-paper px-5 py-3 font-heading text-base uppercase transition-colors hover:bg-paper hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper motion-reduce:transition-none sm:text-lg"
+                  data-radio-load
+                >
+                  Allow and load Spotify
+                </button>
+                <a
+                  class="mt-5 inline-block text-sm underline underline-offset-4 hover:opacity-80 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper sm:text-base"
+                  href={playlistUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open directly in Spotify
+                </a>
+                <p class="mt-4 text-xs text-paper/80">
+                  <a
+                    class="underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+                    href={spotifyPrivacyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Spotify Privacy Policy</a>
+                  <span aria-hidden="true"> · </span>
+                  <a
+                    class="underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+                    href={spotifyCookiesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >Cookie Policy</a>
+                </p>
+              </div>
+
+              <div hidden data-radio-loaded>
+                <div class="min-h-[500px]" data-radio-frame></div>
+                <button
+                  type="button"
+                  class="mt-3 cursor-pointer text-sm underline underline-offset-4 hover:opacity-70 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+                  data-radio-unload
+                >
+                  Turn off player and withdraw consent
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-10 text-base sm:text-lg">
+            Scan QR CODE to open playlist on your phone
+          </p>
+          <div class="mt-5 max-w-sm">
+            <img
+              class="mx-auto block w-32 sm:w-36"
+              src={`${base}/images/radio-qr.webp`}
+              alt="QR code for the Saltprint Radio playlist on Spotify"
+              width="480"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
+            <a
+              class="mx-auto mt-5 block w-full max-w-xs rounded-full border border-ink px-5 py-3 text-center font-heading text-base uppercase transition-colors hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink motion-reduce:transition-none sm:text-lg"
+              href={playlistUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Spotify
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <FooterSection />
+    <script src="../scripts/motion/sectionTitles.ts"></script>
+    <script>
+      const player = document.querySelector<HTMLElement>('[data-radio-player]');
+      const consent = player?.querySelector<HTMLElement>('[data-radio-consent]');
+      const loaded = player?.querySelector<HTMLElement>('[data-radio-loaded]');
+      const frame = player?.querySelector<HTMLElement>('[data-radio-frame]');
+      const loadButton = player?.querySelector<HTMLButtonElement>('[data-radio-load]');
+      const unloadButton = player?.querySelector<HTMLButtonElement>('[data-radio-unload]');
+      const embedUrl = player?.dataset.embedUrl;
+
+      if (player && consent && loaded && frame && loadButton && unloadButton && embedUrl) {
+        loadButton.addEventListener('click', () => {
+          const iframe = document.createElement('iframe');
+          iframe.src = embedUrl;
+          iframe.title = 'Spotify playlist: Volume 01 - From Where You Stand';
+          iframe.width = '100%';
+          iframe.height = '500';
+          iframe.allow =
+            'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+          iframe.allowFullscreen = true;
+          iframe.style.display = 'block';
+          iframe.style.border = '0';
+          iframe.style.borderRadius = '12px';
+          frame.replaceChildren(iframe);
+          consent.hidden = true;
+          loaded.hidden = false;
+          iframe.focus();
+        });
+
+        unloadButton.addEventListener('click', () => {
+          frame.replaceChildren();
+          loaded.hidden = true;
+          consent.hidden = false;
+          loadButton.focus();
+        });
+      }
+    </script>
+  </body>
+</html>

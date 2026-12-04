@@ -38,11 +38,11 @@ if (hero && !reduceMotion) {
     '[data-open-call-copy]',
   );
 
-  if (heroStamp && openCallStamp) {
+  if (heroStamp) {
     document.documentElement.classList.add('hero-motion-ready');
     requestAnimationFrame(() => {
       heroStamp.classList.add('is-stamped');
-      openCallStamp.classList.add('is-stamped');
+      openCallStamp?.classList.add('is-stamped');
     });
   }
 }

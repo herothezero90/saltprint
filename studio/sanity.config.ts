@@ -19,6 +19,7 @@ export default defineConfig({
               .child(S.document().schemaType('siteSettings').documentId('siteSettings')),
             S.divider(),
             S.documentTypeListItem('volume').title('Volumes'),
+            S.documentTypeListItem('priceList').title('Price lists (cjenik)'),
           ]),
     }),
   ],

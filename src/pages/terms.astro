@@ -1,0 +1,15 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+import * as English from '../legal/terms.en.md';
+import * as Croatian from '../legal/terms.hr.md';
+---
+
+<LegalPage
+  title="Terms & Conditions"
+  titleHr="Opći uvjeti poslovanja"
+  path="/terms/"
+  description="Terms & Conditions for purchases made through the SALTPRINT website."
+>
+  <English.Content slot="en" />
+  <Croatian.Content slot="hr" />
+</LegalPage>

@@ -1,5 +1,34 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const contactLinks = [
+  {
+    label: 'Email',
+    href: 'mailto:saltprintzine@gmail.com',
+    ariaLabel: 'Email Saltprint at saltprintzine@gmail.com',
+    external: false,
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/saltprint_zine/',
+    ariaLabel: 'Saltprint on Instagram',
+    external: true,
+  },
+];
+
+const legalLinks = [
+  { label: 'Terms & Conditions', href: `${base}/terms/` },
+  { label: 'Shipping & Returns', href: `${base}/shipping-returns/` },
+  { label: 'Privacy Policy', href: `${base}/privacy/` },
+  { label: 'Cookie Policy', href: `${base}/cookies/` },
+  { label: 'Legal Notice', href: `${base}/legal-notice/` },
+  { label: 'Price History', href: `${base}/cjenik/` },
+];
+
+const headingClass = 'font-heading text-lg uppercase sm:text-xl';
+const listClass = 'mt-5 space-y-3 text-sm sm:text-base';
+const linkClass =
+  'inline-block underline decoration-transparent decoration-1 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper motion-reduce:transition-none';
 ---
 
 <footer
@@ -7,57 +36,66 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   aria-label="Site footer"
 >
   <div
-    class="content-shell flex flex-col pt-14 pb-7 sm:pt-20 sm:pb-9 lg:pt-24 lg:pb-12"
+    class="content-shell grid gap-y-12 pt-14 pb-14 sm:grid-cols-2 sm:gap-x-10 sm:pt-20 sm:pb-16 lg:flex lg:items-start lg:justify-between lg:gap-x-16 lg:pt-24 lg:pb-20"
   >
-    <div
-      class="paper-title-surface paper-title-surface-solid surface-wear-overlay mx-auto w-full max-w-3xl rotate-1 shadow-2xl md:max-w-xl lg:max-w-3xl"
-      data-stamp-title
-    >
-      <img
-        class="paper-title-art h-auto w-full"
-        src={`${base}/images/saltprint-footer-reversed.webp`}
-        srcset={`${base}/images/saltprint-footer-reversed-800.webp 800w, ${base}/images/saltprint-footer-reversed-1600.webp 1600w, ${base}/images/saltprint-footer-reversed.webp 2124w`}
-        sizes="(min-width: 64rem) 48rem, (min-width: 48rem) 36rem, calc(100vw - 2rem)"
-        alt="Saltprint"
-        width="2124"
-        height="353"
-        loading="lazy"
-        decoding="async"
-      />
-      <span class="surface-wear-layer" aria-hidden="true"></span>
+    <div class="sm:col-span-2 lg:w-full lg:max-w-sm">
+      <div
+        class="paper-title-surface paper-title-surface-solid surface-wear-overlay w-full max-w-xs rotate-1 shadow-2xl sm:max-w-sm"
+        data-stamp-title
+      >
+        <img
+          class="paper-title-art h-auto w-full"
+          src={`${base}/images/saltprint-footer-reversed.webp`}
+          srcset={`${base}/images/saltprint-footer-reversed-800.webp 800w, ${base}/images/saltprint-footer-reversed-1600.webp 1600w, ${base}/images/saltprint-footer-reversed.webp 2124w`}
+          sizes="(min-width: 40rem) 24rem, 20rem"
+          alt="Saltprint"
+          width="2124"
+          height="353"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="surface-wear-layer" aria-hidden="true"></span>
+      </div>
+      <p class="mt-8 max-w-sm text-sm leading-relaxed sm:text-base">
+        SALTPRINT is an independent, self-funded photography zine and archive
+        founded in Zagreb, Croatia, 2026.
+      </p>
     </div>
 
-    <nav
-      class="mt-12 sm:mt-16 lg:mt-20"
-      aria-label="Contact and social links"
-    >
-      <ul
-        class="flex flex-nowrap items-center justify-center gap-x-5 font-heading text-xl uppercase sm:gap-x-8 sm:text-2xl lg:gap-x-12 lg:text-3xl"
-      >
-        <li>
-          <a
-            class="inline-block underline decoration-transparent decoration-2 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper motion-reduce:transition-none"
-            href="mailto:saltprintzine@gmail.com"
-            aria-label="Email Saltprint at saltprintzine@gmail.com"
-          >Email</a>
-        </li>
-        <li>
-          <a
-            class="inline-block underline decoration-transparent decoration-2 underline-offset-[0.3em] transition-colors duration-150 hover:decoration-current focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-paper motion-reduce:transition-none"
-            href="https://www.instagram.com/saltprint_zine/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Saltprint on Instagram"
-          >Instagram</a>
-        </li>
+    <nav aria-labelledby="footer-contact-title">
+      <h2 id="footer-contact-title" class={headingClass}>Contact</h2>
+      <ul class={listClass}>
+        {
+          contactLinks.map(({ label, href, ariaLabel, external }) => (
+            <li>
+              <a
+                class={linkClass}
+                href={href}
+                aria-label={ariaLabel}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
 
-    <p
-      class="mt-10 text-center text-xs leading-relaxed text-balance sm:mt-12 sm:text-sm lg:mt-14 lg:text-lg"
-    >
-      SALTPRINT is an independent, self-funded photography zine and archive
-      founded in Zagreb, Croatia, 2026.
-    </p>
+    <nav class="sm:justify-self-end" aria-labelledby="footer-information-title">
+      <h2 id="footer-information-title" class={headingClass}>Information</h2>
+      <ul class={listClass}>
+        {
+          legalLinks.map(({ label, href }) => (
+            <li>
+              <a class={linkClass} href={href}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
 </footer>

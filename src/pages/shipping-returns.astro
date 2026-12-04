@@ -1,0 +1,15 @@
+---
+import LegalPage from '../components/legal/LegalPage.astro';
+import * as English from '../legal/shipping-returns.en.md';
+import * as Croatian from '../legal/shipping-returns.hr.md';
+---
+
+<LegalPage
+  title="Shipping & Returns Policy"
+  titleHr="Pravila dostave i povrata"
+  path="/shipping-returns/"
+  description="Shipping, delivery and returns information for SALTPRINT orders."
+>
+  <English.Content slot="en" />
+  <Croatian.Content slot="hr" />
+</LegalPage>
