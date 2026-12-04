@@ -169,14 +169,22 @@ const options = [
         <p class="mt-4 text-center text-xs sm:text-sm">{orderContent.note}</p>
       </div>
 
-      <a
-        class="about-paper-texture mt-4 block px-4 py-4 text-center font-heading text-lg font-bold text-ink uppercase shadow-xl decoration-1 underline-offset-[0.3em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-        href={kofi.href}
-        target="_blank"
-        rel="noopener"
-      >
-        {kofi.label}
-      </a>
+      {
+        ordersOpen ? (
+          <a
+            class="about-paper-texture mt-4 block px-4 py-4 text-center font-heading text-lg font-bold text-copy-ink uppercase shadow-xl decoration-1 underline-offset-[0.3em] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            href={kofi.href}
+            target="_blank"
+            rel="noopener"
+          >
+            {kofi.label}
+          </a>
+        ) : (
+          <p class="about-paper-texture mt-4 block px-4 py-4 text-center font-heading text-lg font-bold text-copy-ink uppercase shadow-xl">
+            {kofi.startsLabel}
+          </p>
+        )
+      }
     </section>
   )
 }

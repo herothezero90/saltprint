@@ -26,7 +26,11 @@ export const orderContent = {
   soldOutLabel: 'Sold out',
   startsLabel: 'Orders start 5.12.2026 6pm CET',
   note: 'Secure checkout powered by Stripe',
-  kofi: {label: 'Get free digital copy here', href: 'https://ko-fi.com/s/cd33c7df70'},
+  kofi: {
+    label: 'Get free digital copy here',
+    startsLabel: 'Free digital copy available from 5.12.2026 6pm CET',
+    href: 'https://ko-fi.com/s/cd33c7df70',
+  },
 };
 
 export const orderLinks = {
