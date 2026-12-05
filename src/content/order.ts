@@ -38,7 +38,7 @@ export const orderLinks = {
   international: (import.meta.env.PUBLIC_STRIPE_LINK_INTERNATIONAL ?? '').trim(),
 };
 
-export const ordersOpen = false;
+export const ordersOpen = true;
 
 export const orderAvailable =
   Boolean(orderLinks.croatia && orderLinks.international) || import.meta.env.DEV;
