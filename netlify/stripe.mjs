@@ -1,7 +1,7 @@
 const stripeApi = 'https://api.stripe.com/v1';
 
 export const printedCopies = 40;
-export const totalCopies = 38;
+export const totalCopies = 40;
 
 function normalizeUrl(url) {
   return (url ?? '').trim().replace(/\/+$/, '');
